@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivsurya Multispeciality Hospital</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #0056b3; /* Medical Blue */
+            --secondary-color: #00a8cc; /* Light Blue */
+            --accent-color: #28a745; /* Success Green */
+            --text-dark: #333;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .hospital-info h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .hospital-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,86,179,0.8), rgba(0,86,179,0.8)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Sections */
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        button.btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        button.btn-primary:hover {
+            background-color: #004494;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Doctor Cards */
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .doctor-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 15px;
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="hospital-info">
+                <h1>Shivsurya Multispeciality</h1>
+                <p>📍 Datta Mandir Chowk, Deopur, Dhule</p>
+                <p>📞 Contact: 9404834993</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#add-patient">Add Patient</a></li>
+                    <li><a href="#patient-records">Records</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#appointments">Appointments</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Welcome to Shivsurya Multispeciality</h2>
+            <p>Advanced Healthcare with Compassionate Care</p>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- Add Patient Section -->
+        <section id="add-patient">
+            <h2 class="section-title">Add Patient Details</h2>
+            <div class="card">
+                <form id="patientForm" onsubmit="addPatient(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Patient Name</label>
+                            <input type="text" id="pName" required placeholder="Enter full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Age / Date of Birth</label>
+                            <input type="text" id="pAge" required placeholder="e.g. 35 years or 1990-01-01">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="pGender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="pPhone" required placeholder="10 digit mobile number">
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label>Address</label>
+                            <input type="text" id="pAddress" required placeholder="Full residential address">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select id="pDept">
+                                <option value="General">General Medicine</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Ortho">Orthopedics</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Admission Status</label>
+                            <select id="pAdmit">
+                                <option value="Outpatient">Outpatient</option>
+                                <option value="Inpatient">Inpatient (Admitted)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Register Patient</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Patient Records Section -->
+        <section id="patient-records">
+            <h2 class="section-title">Patient Records & Visits</h2>
+            <div class="card">
+                <table id="patientTable">
+                    <thead>
+                        <tr>
+                            <th>Unique ID</th>
+                            <th>Name</th>
+                            <th>Age/Gender</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be inserted here by JavaScript -->
+                        <tr>
+                            <td>PAT-1001</td>
+                            <td>Rahul Sharma</td>
+                            <td>45 / Male</td>
+                            <td>9876543210</td>
+                            <td>Cardiology</td>
+                            <td><span style="color:green">Outpatient</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="doctors">
+            <h2 class="section-title">Doctor Details</h2>
+            <div class="doctor-grid">
+                <!-- Doctor 1 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <h3>Dr. A. Patil</h3>
+                    <p style="color:var(--primary-color); font-weight:bold;">Cardiologist</p>
+                    <p><strong>Availability:</strong> Mon, Wed, Fri (10 AM - 2 PM)</p>
+                </div>
+                <!-- Doctor 2 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">👩‍⚕️</div>
+                    <h3>Dr. S. Deshmukh</h3>
+                    <p style="color:var(--primary-color); font-weight:bold;">Pediatrician</p>
+                    <p><strong>Availability:</strong> Tue, Thu (4 PM - 8 PM)</p>
+                </div>
+                <!-- Doctor 3 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <h3>Dr. R. Kulkarni</h3>
+                    <p style="color:var(--primary-color); font-weight:bold;">Orthopedic</p>
+                    <p><strong>Availability:</strong> Sat (9 AM - 1 PM)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="appointments">
+            <h2 class="section-title">Online Appointment Booking</h2>
+            <div class="card">
+                <form onsubmit="alert('Appointment Request Sent!'); return false;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Select Doctor</label>
+                            <select>
+                                <option>Dr. A. Patil (Cardiology)</option>
+                                <option>Dr. S. Deshmukh (Pediatrics)</option>
+                                <option>Dr. R. Kulkarni (Ortho)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time</label>
+                            <select>
+                                <option>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>04:00 PM</option>
+                                <option>05:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Patient Name</label>
+                            <input type="text" placeholder="Enter name" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="background-color: var(--accent-color);">Book Appointment</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Shivsurya Multispeciality Hospital. All Rights Reserved.</p>
+        <p>Datta Mandir Chowk, Deopur, Dhule | 9404834993</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR FUNCTIONALITY -->
+    <script>
+        // Simple script to simulate adding a patient to the table
+        function addPatient(event) {
+            event.preventDefault(); // Stop page from reloading
+
+            // 1. Get values from the form
+            const name = document.getElementById('pName').value;
+            const age = document.getElementById('pAge').value;
+            const gender = document.getElementById('pGender').value;
+            const phone = document.getElementById('pPhone').value;
+            const dept = document.getElementById('pDept').value;
+            const status = document.getElementById('pAdmit').value;
+
+            // 2. Generate a random Unique ID
+            const uniqueID = 'PAT-' + Math.floor(1000 + Math.random() * 9000);
+
+            // 3. Create a new table row
+            const table = document.getElementById('patientTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+            // 4. Insert cells and data
+            newRow.innerHTML = `
+                <td>${uniqueID}</td>
+                <td>${name}</td>
+                <td>${age} / ${gender}</td>
+                <td>${phone}</td>
+                <td>${dept}</td>
+                <td><span style="color:${status === 'Inpatient' ? 'red' : 'green'}">${status}</span></td>
+            `;
+
+            // 5. Clear the form
+            document.getElementById('patientForm').reset();
+            
+            // 6. Alert user
+            alert(`Patient Registered Successfully! \nUnique ID: ${uniqueID}`);
+        }
+    </script>
+</body>
+</html>
